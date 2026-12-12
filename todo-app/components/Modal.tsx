@@ -31,13 +31,19 @@ function Dialog({ title, onClose, children }: Props) {
     };
   }, []);
 
+  // When the content changes and the focused control goes away, keep focus inside.
+  useEffect(() => {
+    const el = panel.current;
+    if (el && !el.contains(document.activeElement)) (el.querySelector<HTMLElement>("[data-autofocus]") ?? el).focus();
+  });
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") onClose();
     if (e.key !== "Tab") return;
-    const items = [...(panel.current?.querySelectorAll<HTMLElement>("button, input, textarea, [href]") ?? [])];
+    const items = [...(panel.current?.querySelectorAll<HTMLElement>("button, input, textarea, select, [href]") ?? [])];
     const first = items[0];
     const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) {
       e.preventDefault();
       last?.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
@@ -57,7 +63,8 @@ function Dialog({ title, onClose, children }: Props) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="panel relative max-h-[92dvh] w-full overflow-y-auto p-5 max-sm:rounded-b-none! sm:max-w-lg sm:p-6"
+        layoutScroll
+        className="panel relative outline-none! max-h-[92dvh] w-full overflow-y-auto p-5 max-sm:rounded-b-none! sm:max-w-lg sm:p-6"
         initial={hidden}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={hidden}

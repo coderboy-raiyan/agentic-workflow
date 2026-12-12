@@ -15,10 +15,11 @@ type Props = {
   onToggle: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  onEditTag: (tag: string) => void;
   ref?: React.Ref<HTMLLIElement>;
 };
 
-export function TaskRow({ task, overdue, onToggle, onEdit, onDelete, ref }: Props) {
+export function TaskRow({ task, overdue, onToggle, onEdit, onDelete, onEditTag, ref }: Props) {
   // Tick first, then apply the change, so the row is seen checked before it leaves.
   const [ticking, setTicking] = useState(false);
   const done = ticking ? !task.done : task.done;
@@ -46,20 +47,22 @@ export function TaskRow({ task, overdue, onToggle, onEdit, onDelete, ref }: Prop
         {overdue && <span className="block text-[11px] font-medium">{format(new Date(task.dueAt), "d MMM")}</span>}
       </time>
       <Checkbox checked={done} label={`${task.done ? "Reopen" : "Complete"} ${task.title}`} onChange={toggle} />
-      <button type="button" onClick={onEdit} className="min-w-0 flex-1 cursor-pointer text-left">
-        <span className={`block font-medium break-words ${done ? "text-ink-3 line-through" : ""}`}>{task.title}</span>
-        {task.notes && <span className="block truncate text-sm text-ink-3">{task.notes}</span>}
+      <div className="min-w-0 flex-1">
+        <button type="button" onClick={onEdit} className="block w-full cursor-pointer text-left">
+          <span className={`block font-medium break-words ${done ? "text-ink-3 line-through" : ""}`}>{task.title}</span>
+          {task.notes && <span className="block truncate text-sm text-ink-3">{task.notes}</span>}
+        </button>
         {task.tags.length > 0 && (
-          <span className="mt-1.5 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
             {task.tags.map((tag) => (
-              <span key={tag} className="inline-flex items-center gap-1.5 rounded-full bg-sunken px-2 py-px text-xs text-ink-2">
+              <button key={tag} type="button" onClick={() => onEditTag(tag)} aria-label={`Edit tag ${tag}`} className="inline-flex min-h-6 cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-sunken px-2 text-xs text-ink-2 hover:border-edge hover:text-ink">
                 <TagDot tag={tag} />
                 {tag}
-              </span>
+              </button>
             ))}
-          </span>
+          </div>
         )}
-      </button>
+      </div>
       <button type="button" onClick={onDelete} aria-label={`Delete ${task.title}`} className="shrink-0 cursor-pointer rounded-full p-1.5 text-ink-3 hover:bg-sunken hover:text-accent-ink focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100">
         <TrashIcon />
       </button>

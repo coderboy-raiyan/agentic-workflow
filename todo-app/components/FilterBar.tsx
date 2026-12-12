@@ -19,32 +19,59 @@ const chip = (active: boolean) =>
   }`;
 
 export function FilterBar({ filters, tags, searchRef, onChange, onClear }: Props) {
-  // Keep selected tags visible even if no task has them any more.
-  const allTags = [...new Set([...tags, ...filters.tags])].sort();
-  const toggleTag = (tag: string) =>
-    onChange({ tags: filters.tags.includes(tag) ? filters.tags.filter((t) => t !== tag) : [...filters.tags, tag] });
+  // Typing narrows the chips; selected ones always stay, even if the tag is gone.
+  const query = filters.q.trim().toLowerCase();
+  const shown = [...new Set([...tags, ...filters.tags])].filter(
+    (tag) => filters.tags.includes(tag) || tag.includes(query),
+  );
+
+  const toggleTag = (tag: string) => {
+    if (filters.tags.includes(tag)) onChange({ tags: filters.tags.filter((t) => t !== tag) });
+    // Typed text that was naming this tag is replaced by the selection.
+    else onChange({ tags: [...filters.tags, tag], ...(query && tag.includes(query) ? { q: "" } : {}) });
+  };
 
   return (
     <search className="mb-8 block space-y-3">
       <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
-          <input
-            ref={searchRef}
-            type="search"
-            value={filters.q}
-            onChange={(e) => onChange({ q: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key !== "Escape") return;
-              if (filters.q) onChange({ q: "" });
-              else e.currentTarget.blur();
-            }}
-            placeholder="Search tasks, tags, dates  ( / )"
-            aria-label="Search tasks"
-            className="field pl-9!"
-          />
+        <div className="min-w-0 flex-1 rounded-[10px] border-2 border-edge bg-surface has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent">
+          <div className="relative">
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
+            <input
+              ref={searchRef}
+              type="search"
+              value={filters.q}
+              onChange={(e) => onChange({ q: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === "Backspace" && !filters.q && filters.tags.length) {
+                  onChange({ tags: filters.tags.slice(0, -1) });
+                }
+                if (e.key !== "Escape") return;
+                if (filters.q) onChange({ q: "" });
+                else e.currentTarget.blur();
+              }}
+              placeholder="Search tasks, tags, dates  ( / )"
+              aria-label="Search tasks"
+              className="w-full bg-transparent py-2.5 pr-3 pl-9 text-base outline-none! placeholder:text-ink-3"
+            />
+          </div>
+          {shown.length > 0 && (
+            <div role="group" aria-label="Filter by tag" className="flex gap-2 overflow-x-auto border-t border-dashed border-line px-2.5 py-2 sm:flex-wrap">
+              <AnimatePresence initial={false} mode="popLayout">
+                {shown.map((tag) => {
+                  const active = filters.tags.includes(tag);
+                  return (
+                    <motion.button key={tag} layout initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} type="button" aria-pressed={active} onClick={() => toggleTag(tag)} className={chip(active)}>
+                      <TagDot tag={tag} />
+                      {tag}
+                    </motion.button>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
-        <div role="group" aria-label="Status" className="flex rounded-full border-2 border-edge bg-surface p-0.5 shadow-hard-sm">
+        <div role="group" aria-label="Status" className="flex rounded-full border-2 border-edge bg-surface p-0.5 shadow-hard-sm sm:h-11 sm:self-start">
           {STATUSES.map((s) => (
             <button key={s} type="button" aria-pressed={filters.status === s} onClick={() => onChange({ status: s })} className="relative flex-1 cursor-pointer rounded-full px-4 py-1 text-sm font-semibold capitalize">
               {filters.status === s && <motion.span layoutId="status-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
@@ -79,23 +106,6 @@ export function FilterBar({ filters, tags, searchRef, onChange, onClear }: Props
           </motion.div>
         )}
       </AnimatePresence>
-
-      {allTags.length > 0 && (
-        <div role="group" aria-label="Tags" className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs font-semibold tracking-widest text-ink-3">{"// TAGS"}</span>
-          <AnimatePresence initial={false}>
-            {allTags.map((tag) => {
-              const active = filters.tags.includes(tag);
-              return (
-                <motion.button key={tag} layout initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} type="button" aria-pressed={active} onClick={() => toggleTag(tag)} className={chip(active)}>
-                  <TagDot tag={tag} />
-                  {tag}
-                </motion.button>
-              );
-            })}
-          </AnimatePresence>
-        </div>
-      )}
 
       {hasActiveFilters(filters) && (
         <button type="button" onClick={onClear} className="cursor-pointer text-sm font-semibold text-accent-ink underline underline-offset-4">

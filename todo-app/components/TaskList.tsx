@@ -10,9 +10,10 @@ type Props = {
   onToggle: (id: string) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
+  onEditTag: (tag: string) => void;
 };
 
-export function TaskList({ groups, onToggle, onEdit, onDelete }: Props) {
+export function TaskList({ groups, onToggle, onEdit, onDelete, onEditTag }: Props) {
   return (
     <div className="relative">
       <AnimatePresence mode="popLayout" initial={false}>
@@ -25,7 +26,7 @@ export function TaskList({ groups, onToggle, onEdit, onDelete }: Props) {
             <ul className="panel relative overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 {group.tasks.map((task) => (
-                  <TaskRow key={task.id} task={task} overdue={group.key === "overdue"} onToggle={() => onToggle(task.id)} onEdit={() => onEdit(task)} onDelete={() => onDelete(task)} />
+                  <TaskRow key={task.id} task={task} overdue={group.key === "overdue"} onToggle={() => onToggle(task.id)} onEdit={() => onEdit(task)} onDelete={() => onDelete(task)} onEditTag={onEditTag} />
                 ))}
               </AnimatePresence>
             </ul>

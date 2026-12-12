@@ -1,6 +1,6 @@
 "use client";
 
-import { normalizeTag } from "@/lib/tasks/tags";
+import { normalizeTag, OTHERS } from "@/lib/tasks/tags";
 import { CloseIcon } from "./icons";
 import { TagDot } from "./Tag";
 
@@ -23,7 +23,10 @@ export function TagInput({ id, tags, draft, suggestions, onTags, onDraft }: Prop
     onTags(raw.split(",").reduce(addTag, tags));
     onDraft("");
   };
-  const open = suggestions.filter((s) => !tags.includes(s) && s.includes(normalizeTag(draft))).slice(0, 6);
+  const matches = suggestions.filter((s) => !tags.includes(s) && s.includes(normalizeTag(draft)));
+  const open = matches.slice(0, 6);
+  // The default tag stays on offer however many others there are.
+  if (matches.includes(OTHERS) && !open.includes(OTHERS)) open[5] = OTHERS;
 
   return (
     <div>

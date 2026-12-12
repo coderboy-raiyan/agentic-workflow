@@ -1,5 +1,8 @@
 import { localRepository } from "./local-repository";
+import { localTagRepository } from "./local-tag-repository";
 import type { TaskRepository } from "./repository";
+import type { TagRepository } from "./tag-repository";
 
-// Swap this for an API-backed repository when the backend is ready.
+// Swap these for API-backed repositories when the backend is ready.
 export const taskRepository: TaskRepository = localRepository;
+export const tagRepository: TagRepository = localTagRepository;
