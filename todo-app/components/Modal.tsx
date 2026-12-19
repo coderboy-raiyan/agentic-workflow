@@ -68,11 +68,11 @@ function Dialog({ title, onClose, children }: Props) {
         initial={hidden}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={hidden}
-        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+        
       >
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-display text-xl font-bold"><span className="mark">{title}</span></h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="cursor-pointer rounded-full p-1.5 hover:bg-sunken">
+          <h2 className="font-display text-xl font-medium"><span className="mark">{title}</span></h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="cursor-pointer rounded-lg p-2 hover:bg-sunken">
             <CloseIcon className="size-5" />
           </button>
         </div>

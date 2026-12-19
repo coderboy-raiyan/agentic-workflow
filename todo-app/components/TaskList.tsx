@@ -18,8 +18,8 @@ export function TaskList({ groups, onToggle, onEdit, onDelete, onEditTag }: Prop
     <div className="relative">
       <AnimatePresence mode="popLayout" initial={false}>
         {groups.map((group) => (
-          <motion.section key={group.key} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mb-7 w-full">
-            <h2 className="mb-2 flex items-baseline gap-2 font-display text-lg font-bold">
+          <motion.section key={group.key} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mb-8 w-full">
+            <h2 className="mb-2 flex items-baseline gap-2 font-display text-lg font-medium">
               <span className={group.key === "overdue" || group.label === "Today" ? "mark" : ""}>{group.label}</span>
               <span className="font-mono text-xs font-medium text-ink-3">{group.tasks.length}</span>
             </h2>

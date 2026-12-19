@@ -32,10 +32,10 @@ export function TagInput({ id, tags, draft, suggestions, onTags, onDraft }: Prop
     <div>
       <div className="field flex flex-wrap items-center gap-1.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
         {tags.map((tag) => (
-          <span key={tag} className="inline-flex items-center gap-1.5 rounded-full bg-sunken py-0.5 pr-1 pl-2.5 text-sm">
+          <span key={tag} className="inline-flex items-center gap-2 rounded-md bg-sunken py-0.5 pr-1 pl-2 text-sm">
             <TagDot tag={tag} />
             {tag}
-            <button type="button" aria-label={`Remove tag ${tag}`} onClick={() => onTags(tags.filter((t) => t !== tag))} className="cursor-pointer rounded-full p-0.5 hover:text-accent-ink">
+            <button type="button" aria-label={`Remove tag ${tag}`} onClick={() => onTags(tags.filter((t) => t !== tag))} className="cursor-pointer rounded p-1 hover:text-accent-ink">
               <CloseIcon className="size-3" />
             </button>
           </span>
@@ -60,7 +60,7 @@ export function TagInput({ id, tags, draft, suggestions, onTags, onDraft }: Prop
       {open.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {open.map((s) => (
-            <button key={s} type="button" onClick={() => commit(s)} className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-ink-3 px-2.5 py-0.5 text-sm text-ink-2 hover:border-solid hover:text-ink">
+            <button key={s} type="button" onClick={() => commit(s)} className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-ink-3 px-2 py-0.5 text-sm text-ink-2 hover:border-solid hover:text-ink">
               <TagDot tag={s} />
               {s}
             </button>

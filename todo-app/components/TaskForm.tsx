@@ -30,18 +30,18 @@ function TagChanges({ label, tags, otherUses }: { label: string; tags: string[];
   if (!tags.length) return null;
   return (
     <div>
-      <p className="mb-1 font-mono text-xs font-semibold tracking-widest text-accent-ink uppercase">{label}</p>
+      <p className="mb-1 text-sm font-medium text-ink-2">{label}</p>
       <ul className="space-y-1">
         {tags.map((tag) => {
           const uses = otherUses(tag);
           return (
             <li key={tag} className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sunken px-2 py-px">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-sunken px-2 py-0.5">
                 <TagDot tag={tag} />
                 {tag}
               </span>
               <span className="text-ink-3">
-                {uses === 0 ? "No other task uses it." : `Also on ${uses} other ${uses === 1 ? "task" : "tasks"}, which stay as they are.`}
+                {uses === 0 ? "No other task uses it" : `Also on ${uses} other ${uses === 1 ? "task" : "tasks"}, which stay as they are.`}
               </span>
             </li>
           );
@@ -66,8 +66,8 @@ export function TaskForm({ task, suggestions, otherUses, onSubmit, onCancel, onD
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const next = {
-      title: title.trim() ? undefined : "Write what needs doing.",
-      due: due && !Number.isNaN(new Date(due).getTime()) ? undefined : "Pick a date and time.",
+      title: title.trim() ? undefined : "Write what needs doing",
+      due: due && !Number.isNaN(new Date(due).getTime()) ? undefined : "Pick a date and time",
     };
     setErrors(next);
     if (next.title || next.due) return;
@@ -149,7 +149,7 @@ export function TaskForm({ task, suggestions, otherUses, onSubmit, onCancel, onD
       </div>
       <div className="flex items-center gap-3 pt-1">
         {onDelete && (
-          <button type="button" onClick={onDelete} className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline">
+          <button type="button" onClick={onDelete} className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline">
             <TrashIcon /> Delete
           </button>
         )}

@@ -14,7 +14,7 @@ type Props = {
 };
 
 const chip = (active: boolean) =>
-  `inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3 py-1 text-sm font-medium transition-colors ${
+  `inline-flex shrink-0 cursor-pointer items-center h-8 gap-2 rounded-lg border-2 px-3 text-sm font-medium transition-colors ${
     active ? "border-edge bg-accent text-white shadow-hard-sm" : "border-line bg-surface text-ink-2 hover:border-edge hover:text-ink"
   }`;
 
@@ -50,10 +50,15 @@ export function FilterBar({ filters, tags, searchRef, onChange, onClear }: Props
                 if (filters.q) onChange({ q: "" });
                 else e.currentTarget.blur();
               }}
-              placeholder="Search tasks, tags, dates  ( / )"
+              placeholder="Search tasks, tags, dates"
               aria-label="Search tasks"
-              className="w-full bg-transparent py-2.5 pr-3 pl-9 text-base outline-none! placeholder:text-ink-3"
+              className="peer h-10 w-full bg-transparent pr-10 pl-9 text-base outline-none! placeholder:text-ink-3"
             />
+            {!filters.q && (
+              <kbd aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-line px-2 font-mono text-xs text-ink-3 peer-focus:hidden pointer-coarse:hidden">
+                /
+              </kbd>
+            )}
           </div>
           {shown.length > 0 && (
             <div role="group" aria-label="Filter by tag" className="flex gap-2 overflow-x-auto border-t border-dashed border-line px-2.5 py-2 sm:flex-wrap">
@@ -71,10 +76,10 @@ export function FilterBar({ filters, tags, searchRef, onChange, onClear }: Props
             </div>
           )}
         </div>
-        <div role="group" aria-label="Status" className="flex rounded-full border-2 border-edge bg-surface p-0.5 shadow-hard-sm sm:h-11 sm:self-start">
+        <div role="group" aria-label="Status" className="flex h-11 rounded-[10px] border-2 border-edge bg-surface p-0.5 shadow-hard-sm shrink-0 sm:self-start">
           {STATUSES.map((s) => (
-            <button key={s} type="button" aria-pressed={filters.status === s} onClick={() => onChange({ status: s })} className="relative flex-1 cursor-pointer rounded-full px-4 py-1 text-sm font-semibold capitalize">
-              {filters.status === s && <motion.span layoutId="status-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+            <button key={s} type="button" aria-pressed={filters.status === s} onClick={() => onChange({ status: s })} className="relative flex-1 cursor-pointer rounded-md px-4 text-sm font-medium capitalize">
+              {filters.status === s && <motion.span layoutId="status-pill" className="absolute inset-0 rounded-md bg-ink" />}
               <span className={`relative ${filters.status === s ? "text-paper" : "text-ink-2"}`}>{s}</span>
             </button>
           ))}
@@ -91,10 +96,10 @@ export function FilterBar({ filters, tags, searchRef, onChange, onClear }: Props
 
       <AnimatePresence initial={false}>
         {filters.range === "custom" && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             <div className="grid gap-3 px-1 py-1 sm:grid-cols-2">
               {(["from", "to"] as const).map((key) => (
-                <label key={key} className="flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-ink-2 uppercase">
+                <label key={key} className="flex items-center gap-2 text-sm font-medium text-ink-2 capitalize">
                   <span className="w-10">{key}</span>
                   <input type="datetime-local" value={filters[key]} onChange={(e) => onChange({ [key]: e.target.value })} className="field text-sm!" />
                 </label>
@@ -108,7 +113,7 @@ export function FilterBar({ filters, tags, searchRef, onChange, onClear }: Props
       </AnimatePresence>
 
       {hasActiveFilters(filters) && (
-        <button type="button" onClick={onClear} className="cursor-pointer text-sm font-semibold text-accent-ink underline underline-offset-4">
+        <button type="button" onClick={onClear} className="cursor-pointer text-sm font-medium text-accent-ink underline underline-offset-4">
           Clear filters
         </button>
       )}

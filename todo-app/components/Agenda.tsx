@@ -134,10 +134,10 @@ export function Agenda() {
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           {/* The date is only known in the browser. */}
-          <p suppressHydrationWarning className="font-mono text-xs font-semibold tracking-[0.22em] text-accent-ink uppercase">
-            {`// ${format(now, "EEEE d MMMM")}`}
+          <p suppressHydrationWarning className="font-mono text-sm font-medium text-accent-ink">
+            {format(now, "EEEE d MMMM")}
           </p>
-          <h1 className="mt-1 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="mt-1 font-display text-4xl font-medium tracking-tight sm:text-5xl">
             Your <span className="mark">agenda</span>
           </h1>
           <p className="mt-2 h-5 text-sm text-ink-2">
@@ -173,14 +173,14 @@ export function Agenda() {
           <TaskList groups={groups} onToggle={toggle} onEdit={setEditing} onDelete={destroy} onEditTag={(tag) => openTag(tag)} />
           {groups.length === 0 && (
             <div className="rounded-2xl border-2 border-dashed border-line px-6 py-12 text-center">
-              <p className="font-display text-lg font-bold">
+              <p className="font-display text-lg font-medium">
                 {tasks.length === 0 ? "No tasks yet" : hasActiveFilters(filters) ? "Nothing matches these filters" : "Everything is done"}
               </p>
               <p className="mt-1 text-sm text-ink-2">
                 {tasks.length > 0 && hasActiveFilters(filters) ? (
                   <button type="button" onClick={clearFilters} className="cursor-pointer underline underline-offset-4">Clear filters</button>
                 ) : (
-                  <>Press <kbd className="rounded border border-edge px-1.5 font-mono text-xs">N</kbd> to add one.</>
+                  <>Press <kbd className="rounded border border-edge px-2 font-mono text-xs">N</kbd> to add one</>
                 )}
               </p>
             </div>

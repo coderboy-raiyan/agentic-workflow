@@ -76,9 +76,9 @@ export function TagForm({ tag, count, existing, focusDelete, onRename, onDelete,
       <div>
         <Label htmlFor="tag-name">Name</Label>
         <input ref={input} id="tag-name" data-autofocus value={name} onChange={(e) => setName(e.target.value)} aria-invalid={missing && !next} aria-describedby="tag-usage" className="field" autoComplete="off" />
-        {missing && !next && <p role="alert" className="mt-1 text-sm text-accent-ink">Give the tag a name.</p>}
+        {missing && !next && <p role="alert" className="mt-1 text-sm text-accent-ink">Give the tag a name</p>}
         <p id="tag-usage" className="mt-1 text-sm text-ink-2">
-          Used by {count} {count === 1 ? "task" : "tasks"}.
+          Used by {count} {count === 1 ? "task" : "tasks"}
         </p>
         <p aria-live="polite" className="text-sm text-accent-ink">
           {merging && `“${next}” already exists. Saving merges the two tags.`}
@@ -87,7 +87,7 @@ export function TagForm({ tag, count, existing, focusDelete, onRename, onDelete,
       {tag === OTHERS && <p className="text-sm text-ink-3">“{OTHERS}” is a default tag, so it can&apos;t be deleted.</p>}
       <div className="flex items-center gap-3 pt-1">
         {tag !== OTHERS && (
-          <button ref={deleteButton} type="button" onClick={onDelete} className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline">
+          <button ref={deleteButton} type="button" onClick={onDelete} className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline">
             <TrashIcon /> Delete
           </button>
         )}

@@ -20,7 +20,7 @@ type Props = {
 const NEW = "";
 
 const chip =
-  "inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-line px-3 py-1 text-sm font-medium text-ink-2 hover:border-edge has-checked:border-edge has-checked:bg-accent has-checked:text-white has-checked:shadow-hard-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent";
+  "inline-flex cursor-pointer items-center gap-2 rounded-lg border-2 border-line px-3 py-1 text-sm font-medium text-ink-2 hover:border-edge has-checked:border-edge has-checked:bg-accent has-checked:text-white has-checked:shadow-hard-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent";
 
 /** Second step of the tag dialog: confirm the delete and pick where the tasks go. */
 export function TagDelete({ tag, count, targets, onBack, onConfirm }: Props) {
@@ -33,7 +33,7 @@ export function TagDelete({ tag, count, targets, onBack, onConfirm }: Props) {
   const clickedNew = useRef(false);
 
   const created = cleanTagName(name);
-  const problem = !created ? "Give the new tag a name." : created === tag ? `“${tag}” is the tag being deleted.` : "";
+  const problem = !created ? "Give the new tag a name" : created === tag ? `“${tag}” is the tag being deleted` : "";
 
   useEffect(() => {
     if (to === NEW && clickedNew.current) nameInput.current?.focus();
@@ -62,7 +62,7 @@ export function TagDelete({ tag, count, targets, onBack, onConfirm }: Props) {
         “{tag}” will be removed from {count} {count === 1 ? "task" : "tasks"}. The tasks themselves are kept.
       </p>
       <fieldset ref={choices}>
-        <legend className="mb-2 font-mono text-xs font-semibold tracking-widest text-accent-ink uppercase">Move tasks to</legend>
+        <legend className="mb-2 text-sm font-medium text-ink-2">Move tasks to</legend>
         <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto p-1">
           {targets.map((target) => (
             <label key={target} className={chip}>

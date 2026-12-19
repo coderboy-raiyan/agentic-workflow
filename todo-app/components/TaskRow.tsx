@@ -39,10 +39,10 @@ export function TaskRow({ task, overdue, onToggle, onEdit, onDelete, onEditTag, 
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: 40 }}
-      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+      
       className="group flex items-start gap-3 border-t border-dashed border-line px-3 py-3 first:border-t-0 sm:px-4"
     >
-      <time dateTime={task.dueAt} className={`w-12 shrink-0 pt-0.5 font-mono text-sm leading-5 font-semibold ${overdue ? "text-accent-ink" : "text-ink-2"}`}>
+      <time dateTime={task.dueAt} className={`w-12 shrink-0 pt-0.5 font-mono text-sm leading-5 font-medium tabular-nums ${overdue ? "text-accent-ink" : "text-ink-2"}`}>
         {formatTime(task.dueAt)}
         {overdue && <span className="block text-[11px] font-medium">{format(new Date(task.dueAt), "d MMM")}</span>}
       </time>
@@ -55,7 +55,7 @@ export function TaskRow({ task, overdue, onToggle, onEdit, onDelete, onEditTag, 
         {task.tags.length > 0 && (
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {task.tags.map((tag) => (
-              <button key={tag} type="button" onClick={() => onEditTag(tag)} aria-label={`Edit tag ${tag}`} className="inline-flex min-h-6 cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-sunken px-2 text-xs text-ink-2 hover:border-edge hover:text-ink">
+              <button key={tag} type="button" onClick={() => onEditTag(tag)} aria-label={`Edit tag ${tag}`} className="inline-flex min-h-6 cursor-pointer items-center gap-2 rounded-md border border-transparent bg-sunken px-2 text-xs text-ink-2 hover:border-edge hover:text-ink">
                 <TagDot tag={tag} />
                 {tag}
               </button>
@@ -63,7 +63,7 @@ export function TaskRow({ task, overdue, onToggle, onEdit, onDelete, onEditTag, 
           </div>
         )}
       </div>
-      <button type="button" onClick={onDelete} aria-label={`Delete ${task.title}`} className="shrink-0 cursor-pointer rounded-full p-1.5 text-ink-3 hover:bg-sunken hover:text-accent-ink focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100">
+      <button type="button" onClick={onDelete} aria-label={`Delete ${task.title}`} className="shrink-0 cursor-pointer rounded-lg p-2 text-ink-3 hover:bg-sunken hover:text-accent-ink focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100">
         <TrashIcon />
       </button>
     </motion.li>

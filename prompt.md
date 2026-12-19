@@ -1,12 +1,8 @@
-I'm planning to create a personal expense tracker. I should be able to do the following things like this way.
+I'm planning to build a todo list. I want you follow the instructions below.
 
-- Add new expense with details such as date, category, amount, tags and description.
-- Edit or delete existing expense.
-- Filter expenses based on date range, amount and category, text search should include description and all other possible text in the expense data.
-- View a summary of expenses, including total expenses, average spending per month and category, and visual charts for better understanding.
+- Every list should include task, time, and tags
+- list can be filtered by text, tags, also list of tasks from one time frame to another time frame.
+- everything will be stored in localstorage for now but after I prepare backend I will connect them with api.
+- Implement dark mode
 
-Keep the UI very simple and engaging. Avoid AI slop.
-
-Your job as frontend specialist to create the UI for this project using react js and tailwindcss.
-
-Now plan it.
+You will work as a UI specialist. Technologies that need to be use such as Next js, tailwindcss, motion for slick animation and modals. Make sure avoid All the AI slop.

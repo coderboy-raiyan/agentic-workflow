@@ -27,8 +27,8 @@ export function TagManager({ tags, uses, onCreate, onReorder, onEdit, onDelete, 
   const create = (e: React.FormEvent) => {
     e.preventDefault();
     const tag = cleanTagName(name);
-    if (!tag) setError("Give the tag a name.");
-    else if (tags.includes(tag)) setError(`“${tag}” already exists.`);
+    if (!tag) setError("Give the tag a name");
+    else if (tags.includes(tag)) setError(`“${tag}” already exists`);
     else {
       onCreate(tag);
       setName("");
@@ -68,7 +68,7 @@ export function TagManager({ tags, uses, onCreate, onReorder, onEdit, onDelete, 
           <Row key={tag} tag={tag} position={tags.indexOf(tag) + 1} total={tags.length} count={uses(tag)} onMove={move} onEdit={onEdit} onDelete={onDelete} />
         ))}
       </Reorder.Group>
-      <p className="text-xs text-ink-3">Drag the handle, or focus it and press the arrow keys, to change the order.</p>
+      <p className="text-xs text-ink-3">Drag the handle, or focus it and press the arrow keys, to change the order</p>
       <p aria-live="polite" className="sr-only">{announcement}</p>
     </div>
   );
@@ -84,7 +84,7 @@ type RowProps = {
   onDelete: (tag: string) => void;
 };
 
-const iconButton = "shrink-0 cursor-pointer rounded-full p-2 text-ink-2 hover:bg-sunken hover:text-accent-ink";
+const iconButton = "shrink-0 cursor-pointer rounded-lg p-2 text-ink-2 hover:bg-sunken hover:text-accent-ink";
 
 function Row({ tag, position, total, count, onMove, onEdit, onDelete }: RowProps) {
   // Only the handle drags, so the list can still be scrolled by touch.
